@@ -12,7 +12,6 @@ class CounterController {
       ? _history.sublist(_history.length - 5)
       : _history;
 
-  // Task 3: Init untuk load data dari Shared Preferences
   Future<void> init(String username) async {
     _username = username;
     await _loadData();
@@ -51,14 +50,12 @@ class CounterController {
     _addHistory("Reset", 0);
   }
 
-  // Task 3: Simpan data ke Shared Preferences (per user)
   Future<void> _saveData() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt('counter_$_username', _counter);
     await prefs.setStringList('history_$_username', _history);
   }
 
-  // Task 3: Load data dari Shared Preferences
   Future<void> _loadData() async {
     final prefs = await SharedPreferences.getInstance();
     _counter = prefs.getInt('counter_$_username') ?? 0;

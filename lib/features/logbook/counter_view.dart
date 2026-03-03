@@ -22,7 +22,6 @@ class _CounterViewState extends State<CounterView> {
     _loadData();
   }
 
-  // Task 3: Load data dari Shared Preferences
   Future<void> _loadData() async {
     await _controller.init(widget.username);
     setState(() {
@@ -101,7 +100,6 @@ class _CounterViewState extends State<CounterView> {
 
   @override
   Widget build(BuildContext context) {
-    // Tampilkan loading saat data belum siap
     if (_isLoading) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -132,7 +130,6 @@ class _CounterViewState extends State<CounterView> {
             ),
             const SizedBox(height: 30),
 
-            // TextField untuk Step
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -153,7 +150,6 @@ class _CounterViewState extends State<CounterView> {
             ),
             const SizedBox(height: 20),
 
-            // Tombol Tambah, Kurang, Reset
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
@@ -188,7 +184,6 @@ class _CounterViewState extends State<CounterView> {
             const SizedBox(height: 20),
             const Divider(),
 
-            // History
             const Text(
               'Riwayat (5 Terakhir):',
               style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),

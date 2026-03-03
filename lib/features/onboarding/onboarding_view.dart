@@ -17,7 +17,6 @@ class _OnboardingViewState extends State<OnboardingView> {
         step++;
       });
     } else {
-      // Kalau step sudah > 3, pindah ke Login
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const LoginView()),
